@@ -571,7 +571,7 @@ export default function Home() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/logo"
+          src="/logo.png"
           alt="Zenvyx Team Logo"
           className="w-full h-full object-contain"
           draggable={false}
