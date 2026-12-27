@@ -82,7 +82,11 @@ npm install
 
 # Run the development server on port 3002
 npm run dev
+```   <-- YE LINE ADD KARNI HAI (3 backticks)
 
+Open **[http://localhost:3002](http://localhost:3002)** in your browser.
+
+---
 
 ## 📬 Contact & Socials
 
