@@ -1,0 +1,1121 @@
+"use client";
+
+import { useState } from "react";
+
+/* ============================================
+   ICONS
+   ============================================ */
+const IconSparkles = () => (
+  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+  </svg>
+);
+
+const IconCode = () => (
+  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+  </svg>
+);
+
+const IconBrain = () => (
+  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+  </svg>
+);
+
+const IconPalette = () => (
+  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4.098 19.902a3.75 3.75 0 005.304 0l6.401-6.402M6.75 21A3.75 3.75 0 013 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 003.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008z" />
+  </svg>
+);
+
+const IconRocket = () => (
+  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+  </svg>
+);
+
+const IconArrow = () => (
+  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+  </svg>
+);
+
+const IconCheck = () => (
+  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+  </svg>
+);
+
+const IconInstagram = () => (
+  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+    <circle cx="12" cy="12" r="4.2" />
+    <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+const IconLinkedIn = () => (
+  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.55V9h3.57v11.45z" />
+  </svg>
+);
+
+const IconGithub = () => (
+  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 015.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A11.51 11.51 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
+  </svg>
+);
+
+/* ============================================
+   BRAND LOGO — direct /logo.png (black bg blend)
+   ============================================ */
+function BrandLogo({ size = "h-12" }: { size?: string }) {
+  return (
+    <div className="flex items-center gap-3">
+      <div className="relative rounded-2xl bg-black/80 border border-white/10 px-3 py-1.5 shadow-lg shadow-violet-500/20">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.png"
+          alt="Zenvyx"
+          className={`${size} w-auto object-contain`}
+          draggable={false}
+        />
+      </div>
+    </div>
+  );
+}
+
+/* ============================================
+   DATA
+   ============================================ */
+const services = [
+  {
+    icon: <IconCode />,
+    num: "01",
+    title: "AI Web Development",
+    desc: "Next.js 16, React 19 aur AI-first architecture ke saath futuristic web applications — fast, scalable aur conversion-focused.",
+    tags: ["Next.js 16", "React 19", "AI Chatbots"],
+    color: "from-violet-500 to-purple-600",
+  },
+  {
+    icon: <IconBrain />,
+    num: "02",
+    title: "Custom AI & Automation",
+    desc: "Business workflows ko automate karo custom LLM pipelines, RAG systems aur intelligent agents se.",
+    tags: ["LLM Pipelines", "RAG", "Agents"],
+    color: "from-cyan-500 to-blue-600",
+  },
+  {
+    icon: <IconPalette />,
+    num: "03",
+    title: "Brand & Glass UI/UX",
+    desc: "Aisi brand identity aur interface design jo AI-era mein alag dikhe — glassmorphism, motion aur design systems ke saath.",
+    tags: ["Glassmorphism", "Design Systems", "Branding"],
+    color: "from-pink-500 to-rose-600",
+  },
+  {
+    icon: <IconRocket />,
+    num: "04",
+    title: "Growth & AI Strategy",
+    desc: "Data-driven growth, AI-powered funnels aur product scaling — idea se launch tak complete strategy.",
+    tags: ["SEO + AI", "Funnels", "Analytics"],
+    color: "from-amber-500 to-orange-600",
+  },
+];
+
+type Project = {
+  title: string;
+  category: string;
+  desc: string;
+  stack: string[];
+  metric: string;
+  link: string;
+  emoji: string;
+  gradient: string;
+  accent: string;
+  image: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "ZyntraCare",
+    category: "Healthcare · AI Platform",
+    desc: "Production-grade healthcare platform — Gemini-powered symptom checker, live hospital bed tracking (SSE), one-tap SOS, ambulance booking aur Jitsi telehealth.",
+    stack: ["Next.js 16", "React 19", "Gemini AI", "Prisma", "Three.js"],
+    metric: "37 unit tests · Production-ready",
+    link: "https://github.com/GuptaParth2857/ZyntraCare",
+    emoji: "🩺",
+    gradient: "from-emerald-500/25 via-teal-900/30 to-cyan-600/20",
+    accent: "text-emerald-300",
+    image: "/projects/zyntracare.png",
+  },
+  {
+    title: "PramaniX",
+    category: "FinTech · India-First",
+    desc: "India ke 300M+ credit-invisible workers ke liye inclusive fintech — voice-first vernacular onboarding, trust scoring, income-adaptive credit aur UPI fraud detection.",
+    stack: ["Next.js 16", "TypeScript", "FastAPI", "Python"],
+    metric: "Fintech for 300M+ workers",
+    link: "https://github.com/GuptaParth2857",
+    emoji: "🏦",
+    gradient: "from-amber-500/25 via-orange-900/30 to-violet-600/20",
+    accent: "text-amber-300",
+    image: "/projects/pramanix.png",
+  },
+  {
+    title: "VeloraGreen",
+    category: "Sustainability · 3D Web",
+    desc: "Carbon footprint awareness platform — 6-category CO₂ calculator, 3D Earth visualization, gamified badges & challenges aur exportable PNG/PDF reports.",
+    stack: ["Next.js", "TypeScript", "Three.js", "Recharts", "Zustand"],
+    metric: "3D Earth + Glass UI",
+    link: "https://github.com/GuptaParth2857/VeloraGreen",
+    emoji: "🌍",
+    gradient: "from-green-500/25 via-emerald-900/30 to-teal-600/20",
+    accent: "text-green-300",
+    image: "/projects/veloragreen.png",
+  },
+  {
+    title: "ZyniVerse",
+    category: "Multi-Product · Platform",
+    desc: "Multi-route production platform — multiple product routes, REST API integration, chrome extension aur Discord bot ke saath custom domain pe deployed.",
+    stack: ["TypeScript", "Next.js", "Tailwind CSS", "REST APIs"],
+    metric: "Deployed on custom domain",
+    link: "https://github.com/GuptaParth2857/ZyniVerse",
+    emoji: "🌌",
+    gradient: "from-violet-500/25 via-purple-900/30 to-blue-600/20",
+    accent: "text-violet-300",
+    image: "/projects/zyniverse.png",
+  },
+  {
+    title: "AssessIQ",
+    category: "EdTech · AI Grading",
+    desc: "AI-powered education platform — rubric-based paper evaluation, students ko instant feedback, skill-gap analysis aur teacher copilot.",
+    stack: ["Next.js", "Prisma", "PostgreSQL", "Gemini AI"],
+    metric: "AI Grading Engine",
+    link: "https://github.com/GuptaParth2857",
+    emoji: "📚",
+    gradient: "from-rose-500/25 via-pink-900/30 to-fuchsia-600/20",
+    accent: "text-rose-300",
+    image: "/projects/assessiq.png",
+  },
+  {
+    title: "Disha",
+    category: "GovTech · Hackathon",
+    desc: "Digital Intelligent Scheme Helper — citizens ko government schemes plain language mein samjhane wala app, live hackathon mein under time pressure built.",
+    stack: ["JavaScript", "HTML/CSS", "GovTech"],
+    metric: "Built in live hackathon",
+    link: "https://github.com/GuptaParth2857/disha-hackathon",
+    emoji: "🏛️",
+    gradient: "from-sky-500/25 via-blue-900/30 to-cyan-600/20",
+    accent: "text-sky-300",
+    image: "/projects/disha.png",
+  },
+];
+
+const stats = [
+  { value: "6+", label: "AI Products Shipped" },
+  { value: "4", label: "Production Apps Live" },
+  { value: "1K+", label: "Users Reached" },
+  { value: "2+", label: "Years Building" },
+];
+
+const processSteps = [
+  { num: "01", title: "Discover & Strategize", desc: "Business goals, AI opportunities aur user needs ko deeply analyze karte hain." },
+  { num: "02", title: "Design Glass UI", desc: "Futuristic glassmorphism interfaces, prototypes aur design systems." },
+  { num: "03", title: "Build & Integrate AI", desc: "Clean Next.js code + custom LLM integrations — fast aur scalable." },
+  { num: "04", title: "Launch & Scale", desc: "Deploy, monitor, optimize aur continuous AI-driven growth." },
+];
+
+const marqueeItems = [
+  "AI DEVELOPMENT",
+  "GLASSMORPHISM UI",
+  "NEXT.JS 16",
+  "CUSTOM LLM INTEGRATION",
+  "3D WEB EXPERIENCES",
+  "BRAND SYSTEMS",
+  "AUTOMATION",
+  "PRODUCTION APPS",
+];
+
+/* ============================================
+   iPHONE DUO MOCKUP
+   ============================================ */
+function PhoneDuo() {
+  return (
+    <div className="relative w-full max-w-[540px] mx-auto h-[580px] select-none">
+      <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-violet-600/35 via-fuchsia-500/10 to-cyan-400/35 blur-3xl" />
+
+      {/* BACK PHONE */}
+      <div className="absolute left-0 top-16 w-[228px] h-[470px] rounded-[2.9rem] rotate-[-9deg] p-[3px] bg-gradient-to-b from-white/30 via-white/5 to-white/20 shadow-[0_40px_80px_-25px_rgba(0,0,0,0.8)]">
+        <div className="relative w-full h-full rounded-[2.8rem] bg-[#05050a] overflow-hidden border border-white/10">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_15%,rgba(139,92,246,0.35),transparent_55%),radial-gradient(circle_at_80%_85%,rgba(6,182,212,0.25),transparent_55%)]" />
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-full bg-black z-20 border border-white/5" />
+
+          <div className="relative z-10 flex flex-col items-center justify-center h-full px-5 text-center">
+            {/* Real Logo on phone screen */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt="Zenvyx Logo"
+              className="w-44 h-44 object-contain mix-blend-screen mb-2 drop-shadow-[0_0_25px_rgba(139,92,246,0.5)]"
+              draggable={false}
+            />
+
+            <div className="mt-4 glass-pill px-3.5 py-1.5 text-[9px] text-white/85 tracking-widest uppercase">
+              @teamzenvyx
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* FRONT PHONE */}
+      <div className="absolute right-0 top-0 w-[258px] h-[525px] rounded-[3.1rem] rotate-[5deg] p-[3px] bg-gradient-to-b from-white/35 via-white/10 to-white/25 shadow-[0_35px_90px_-20px_rgba(139,92,246,0.55)]">
+        <div className="relative w-full h-full rounded-[3rem] bg-[#06060c] overflow-hidden border border-white/10">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_0%,rgba(139,92,246,0.28),transparent_50%),radial-gradient(circle_at_100%_100%,rgba(6,182,212,0.18),transparent_50%)]" />
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 w-24 h-7 rounded-full bg-black z-20 border border-white/5" />
+
+          <div className="relative z-10 pt-4 px-6 flex items-center justify-between text-[10px] font-semibold text-white/80">
+            <span>9:41</span>
+            <span className="flex items-center gap-1">
+              <span className="inline-block w-3 h-2 rounded-[2px] border border-white/50" />
+              <span className="inline-block w-4 h-2 rounded-[2px] bg-white/70" />
+            </span>
+          </div>
+
+          <div className="relative z-10 px-4 pt-8 pb-5 flex flex-col h-[calc(100%-2.6rem)]">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[9px] uppercase tracking-[0.22em] text-white/60">
+                Zenvyx AI Engine
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-glow" />
+            </div>
+
+            <div className="glass rounded-2xl p-3.5 mb-4">
+              <div className="flex items-center gap-1.5 text-[10px] font-semibold text-violet-300 mb-2">
+                <IconSparkles /> AI Assistant
+              </div>
+              <p className="text-[11px] text-white/90 leading-relaxed">
+                &ldquo;Build a glassmorphism SaaS landing page with AI chat support...&rdquo;
+              </p>
+            </div>
+
+            <div className="space-y-3.5">
+              <div>
+                <div className="flex items-center justify-between text-[10px] mb-1.5">
+                  <span className="text-zinc-400">UI Generation</span>
+                  <span className="text-cyan-300 font-mono font-semibold">98%</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div className="h-full w-[98%] rounded-full bg-gradient-to-r from-violet-500 to-cyan-400" />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[10px] mb-1.5">
+                  <span className="text-zinc-400">Performance Score</span>
+                  <span className="text-emerald-300 font-mono font-semibold">100</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div className="h-full w-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[10px] mb-1.5">
+                  <span className="text-zinc-400">Conversion Rate</span>
+                  <span className="text-violet-300 font-mono font-semibold">+340%</span>
+                </div>
+                <div className="h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div className="h-full w-[85%] rounded-full bg-gradient-to-r from-fuchsia-500 to-violet-400" />
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-auto grid grid-cols-2 gap-2 pt-4">
+              <div className="glass-pill px-2 py-2.5 text-center text-[9.5px] font-medium text-white/90">
+                ⚡ 0.4s Load Time
+              </div>
+              <div className="glass-pill px-2 py-2.5 text-center text-[9.5px] font-medium text-white/90">
+                🤖 AI Integrated
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute -bottom-2 left-6 glass-strong px-4 py-2.5 flex items-center gap-2 text-xs font-medium text-white animate-float-slow z-20">
+        <span className="w-2 h-2 rounded-full bg-emerald-400" />
+        Live Project · Deployed
+      </div>
+      <div className="absolute top-6 -left-3 glass-strong px-3.5 py-2 text-[11px] font-mono text-cyan-300 animate-float z-20">
+        v2.0 · AI-Powered
+      </div>
+    </div>
+  );
+}
+
+/* ============================================
+   PROJECT VISUAL — real image + safe fallback
+   ============================================ */
+function ProjectVisual({ project }: { project: Project }) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <div className={`relative h-60 overflow-hidden bg-gradient-to-br ${project.gradient}`}>
+      {!imgError ? (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            alt={`${project.title} preview`}
+            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            onError={() => setImgError(true)}
+            draggable={false}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08080f] via-transparent to-black/30" />
+        </>
+      ) : (
+        <>
+          {/* Fallback stylized browser preview (no broken icon) */}
+          <div className="absolute inset-0 bg-grid opacity-30" />
+          <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-white/10 blur-3xl group-hover:scale-125 transition-transform duration-700" />
+          <div className="absolute -bottom-16 -left-10 w-40 h-40 rounded-full bg-black/30 blur-2xl" />
+
+          <div className="absolute left-6 right-6 top-8 bottom-0 rounded-t-2xl border border-white/15 bg-white/[0.06] backdrop-blur-md overflow-hidden transition-transform duration-500 group-hover:-translate-y-1.5">
+            <div className="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/10 bg-white/[0.04]">
+              <span className="w-2 h-2 rounded-full bg-rose-400/80" />
+              <span className="w-2 h-2 rounded-full bg-amber-400/80" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400/80" />
+              <span className="ml-2 text-[9px] font-mono text-white/50 truncate">
+                {project.title.toLowerCase().replace(/\s/g, "")}.app
+              </span>
+            </div>
+            <div className="p-4 flex flex-col gap-2.5">
+              <div className="flex items-center gap-2.5">
+                <span className="text-2xl drop-shadow-lg">{project.emoji}</span>
+                <div>
+                  <div className="text-sm font-bold text-white leading-tight">{project.title}</div>
+                  <div className={`text-[9px] uppercase tracking-widest ${project.accent}`}>
+                    {project.category}
+                  </div>
+                </div>
+              </div>
+              <div className="h-1.5 w-3/4 rounded-full bg-white/15" />
+              <div className="h-1.5 w-1/2 rounded-full bg-white/10" />
+              <div className="mt-1 grid grid-cols-3 gap-2">
+                <div className="h-10 rounded-lg bg-white/[0.08] border border-white/10" />
+                <div className="h-10 rounded-lg bg-white/[0.08] border border-white/10" />
+                <div className="h-10 rounded-lg bg-white/[0.14] border border-white/15" />
+              </div>
+            </div>
+          </div>
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#08080f] via-transparent to-transparent opacity-80" />
+        </>
+      )}
+
+      <div className="absolute top-4 left-4 flex items-center gap-2 z-10">
+        <span className="glass-pill px-3 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+          {project.category}
+        </span>
+      </div>
+      <span className="absolute top-5 right-5 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse z-10" />
+    </div>
+  );
+}
+
+/* ============================================
+   PAGE
+   ============================================ */
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+
+    setStatus("sending");
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/contact.zenvyx@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: data.name,
+          email: data.email,
+          projectType: data.projectType,
+          budget: data.budget,
+          message: data.message,
+          _subject: "🚀 New Project Inquiry — Zenvyx Website",
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      if (!res.ok) throw new Error("Form submit failed");
+      setStatus("sent");
+      form.reset();
+      setTimeout(() => setStatus("idle"), 6000);
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  return (
+    <div className="relative overflow-hidden min-h-screen text-zinc-100">
+      {/* Ambient Orbs */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[750px] h-[750px] rounded-full bg-violet-600/15 blur-[150px]" />
+        <div className="absolute top-1/3 -right-40 w-[520px] h-[520px] rounded-full bg-cyan-500/10 blur-[140px]" />
+        <div className="absolute bottom-0 -left-40 w-[520px] h-[520px] rounded-full bg-fuchsia-600/8 blur-[140px]" />
+      </div>
+
+      {/* ================= NAVBAR ================= */}
+      <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6">
+        <nav className="max-w-6xl mx-auto glass-strong px-5 py-2 flex items-center justify-between">
+          <a href="#" className="flex items-center py-1" aria-label="Zenvyx Home">
+            <BrandLogo size="h-14" />
+          </a>
+
+          <div className="hidden md:flex items-center gap-1 text-sm text-zinc-400">
+            {["Services", "Work", "Process", "About", "Contact"].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                className="px-4 py-2 rounded-full hover:text-white hover:bg-white/5 transition-all"
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="#contact"
+              className="hidden sm:inline-flex btn-gradient text-sm !py-2.5 !px-5 items-center gap-2"
+            >
+              Start a Project <IconArrow />
+            </a>
+
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="md:hidden w-10 h-10 glass rounded-xl flex items-center justify-center text-white"
+              aria-label="Menu"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                {menuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
+          </div>
+        </nav>
+
+        {menuOpen && (
+          <div className="md:hidden max-w-6xl mx-auto mt-2 glass-strong p-4 flex flex-col gap-1">
+            {["Services", "Work", "Process", "About", "Contact"].map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                onClick={() => setMenuOpen(false)}
+                className="px-4 py-2.5 rounded-xl text-sm text-zinc-300 hover:text-white hover:bg-white/5 transition-all"
+              >
+                {item}
+              </a>
+            ))}
+            <a href="#contact" onClick={() => setMenuOpen(false)} className="mt-2 btn-gradient text-center text-sm">
+              Start a Project
+            </a>
+          </div>
+        )}
+      </header>
+
+      {/* ================= HERO ================= */}
+      <section className="relative pt-36 pb-20 px-4 sm:px-6">
+        <div className="absolute inset-0 bg-grid -z-10" />
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+            <div className="lg:col-span-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 glass-pill px-4 py-1.5 text-xs font-medium text-violet-300 mb-6">
+                <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse-glow" />
+                AI-First Creative Digital Agency · Faridabad, India
+              </div>
+
+              <h1 className="text-4xl sm:text-6xl lg:text-[4.4rem] font-extrabold tracking-tight leading-[1.04] mb-6 text-white">
+                Calm Minds.
+                <br />
+                <span className="text-gradient-multi">Powerful Innovation.</span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-zinc-400 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                Zenvyx is an AI-powered creative agency — futuristic web experiences,
+                custom AI systems aur glass UI design jo aapke brand ko next level pe
+                le jaayein. Real products. Real users. Real results.
+              </p>
+
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-12">
+                <a href="#contact" className="btn-gradient inline-flex items-center gap-2 text-base">
+                  Book Free Strategy Call <IconArrow />
+                </a>
+                <a
+                  href="#work"
+                  className="glass px-6 py-3 rounded-full text-sm font-semibold text-white hover:bg-white/10 transition-all inline-flex items-center gap-2"
+                >
+                  Explore Our Work
+                </a>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {stats.map((s) => (
+                  <div key={s.label} className="glass px-3 py-3 text-center lg:text-left">
+                    <div className="text-2xl font-bold text-gradient">{s.value}</div>
+                    <div className="text-[11px] text-zinc-400 mt-0.5 leading-tight">{s.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <PhoneDuo />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= MARQUEE ================= */}
+      <div className="relative py-5 border-y border-white/5 bg-white/[0.02] overflow-hidden">
+        <div className="flex w-max animate-marquee gap-10">
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+            <div key={i} className="flex items-center gap-10">
+              <span className="text-xs font-semibold tracking-[0.3em] text-zinc-500 uppercase whitespace-nowrap">
+                {item}
+              </span>
+              <span className="w-1.5 h-1.5 rotate-45 bg-violet-400/60" />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* ================= SERVICES ================= */}
+      <section id="services" className="relative py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-violet-300">
+                01 — What we do
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mt-3 text-white">
+                Services built for the <span className="text-gradient">AI era.</span>
+              </h2>
+            </div>
+            <p className="text-zinc-400 text-sm max-w-md">
+              Har service ke peeche ek simple goal hai — aapka product fast, beautiful
+              aur intelligent ho.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {services.map((service) => (
+              <div key={service.title} className="glass-glow p-6 flex flex-col justify-between group">
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div
+                      className={`w-12 h-12 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center text-white shadow-lg`}
+                    >
+                      {service.icon}
+                    </div>
+                    <span className="text-xs font-mono text-zinc-600">{service.num}</span>
+                  </div>
+                  <h3 className="text-lg font-bold mb-2 text-white group-hover:text-gradient transition-all">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-4">{service.desc}</p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/5">
+                  {service.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= WORK / PROJECTS ================= */}
+      <section id="work" className="relative py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-cyan-300">
+                02 — Selected work
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mt-3 text-white">
+                Real products. <span className="text-gradient-multi">Shipped & live.</span>
+              </h2>
+            </div>
+            <p className="text-zinc-400 text-sm max-w-md">
+              AI healthcare, fintech, sustainability aur edtech — sab production-grade,
+              real users ke liye built.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {projects.map((project) => (
+              <a
+                key={project.title}
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass-glow overflow-hidden group block"
+              >
+                <ProjectVisual project={project} />
+
+                <div className="p-6">
+                  <div className="flex items-start justify-between gap-4 mb-2">
+                    <h3 className="text-xl font-bold text-white group-hover:text-gradient transition-all">
+                      {project.title}
+                    </h3>
+                    <span className="text-zinc-500 group-hover:text-white group-hover:translate-x-1 transition-all shrink-0 mt-1">
+                      <IconArrow />
+                    </span>
+                  </div>
+                  <p className="text-sm text-zinc-400 leading-relaxed mb-4">{project.desc}</p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {project.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-300 font-mono"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-white/5">
+                    <span className="text-xs font-mono px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300">
+                      {project.metric}
+                    </span>
+                    <span className="text-xs font-semibold text-violet-300">View on GitHub →</span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= PROCESS ================= */}
+      <section id="process" className="relative py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-emerald-300">
+              03 — How we work
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tight mt-3 text-white">
+              A process that <span className="text-gradient">ships.</span>
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {processSteps.map((step) => (
+              <div
+                key={step.num}
+                className="glass-strong p-6 relative group hover:-translate-y-1 transition-transform overflow-hidden"
+              >
+                <div className="text-6xl font-black text-white/[0.06] absolute top-3 right-4 group-hover:text-violet-500/20 transition-colors">
+                  {step.num}
+                </div>
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-xs font-bold text-white mb-4">
+                  {step.num}
+                </div>
+                <h3 className="text-base font-bold mb-2 text-white">{step.title}</h3>
+                <p className="text-xs text-zinc-400 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================= ABOUT ================= */}
+      <section id="about" className="relative py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="glass-strong p-8 sm:p-12 grid lg:grid-cols-2 gap-10 items-center">
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-violet-300">
+                04 — About Zenvyx
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4 text-white">
+                A team that combines calm intelligence with{" "}
+                <span className="text-gradient">futuristic innovation.</span>
+              </h2>
+              <p className="text-zinc-400 text-sm sm:text-base leading-relaxed mb-6">
+                Zenvyx ek tech-focused creative team hai jo businesses ko modern
+                technology, futuristic design aur AI automation ke through scale karti
+                hai. Hamara goal simple hai — smart, impactful aur production-ready
+                solutions jo real users tak pahunchein. Founded by{" "}
+                <span className="text-white font-medium">Parth Gupta</span>.
+              </p>
+
+              <div className="grid grid-cols-3 gap-3 mb-6">
+                <div className="glass p-4 text-center">
+                  <div className="text-xl font-bold text-gradient">2026</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">Founded</div>
+                </div>
+                <div className="glass p-4 text-center">
+                  <div className="text-xl font-bold text-gradient">6+</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">AI Products</div>
+                </div>
+                <div className="glass p-4 text-center">
+                  <div className="text-xl font-bold text-gradient">1K+</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">Users Reached</div>
+                </div>
+              </div>
+
+              <ul className="space-y-2.5 text-sm text-zinc-300">
+                {[
+                  "AI-first development — Next.js 16, React 19, Gemini & LLMs",
+                  "Futuristic glassmorphism design systems",
+                  "Lightning-fast, SEO-optimized production builds",
+                  "Idea se launch tak end-to-end ownership",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <span className="w-5 h-5 rounded-full bg-violet-500/20 text-violet-300 flex items-center justify-center shrink-0">
+                      <IconCheck />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right visual: real /logo.png */}
+            <div className="relative">
+              <div className="glass-glow p-8 aspect-square flex flex-col justify-between relative overflow-hidden">
+                <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full bg-violet-600/30 blur-3xl" />
+                <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-cyan-500/25 blur-3xl" />
+
+                <div className="relative z-10 flex items-center justify-between">
+                  <span className="text-xs font-mono text-cyan-300">ZENVYX_CORE.v2</span>
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                </div>
+
+                <div className="relative z-10 text-center my-auto flex flex-col items-center">
+                  <div className="relative mb-4">
+                    <div className="absolute -inset-6 rounded-full bg-gradient-to-tr from-cyan-500/25 via-violet-500/25 to-fuchsia-500/25 blur-2xl" />
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/logo.png"
+                      alt="Zenvyx Logo"
+                      className="relative w-52 h-52 object-contain mix-blend-screen drop-shadow-[0_0_35px_rgba(139,92,246,0.45)]"
+                      draggable={false}
+                    />
+                  </div>
+
+                  <div className="text-2xl font-bold text-gradient-multi tracking-wide">
+                    Intelligence × Design
+                  </div>
+                  <p className="text-xs text-zinc-400 mt-2 max-w-xs mx-auto">
+                    Where futuristic aesthetics meet next-gen artificial intelligence.
+                  </p>
+                </div>
+
+                <div className="relative z-10 flex justify-between text-[11px] text-zinc-400 border-t border-white/10 pt-4 font-mono">
+                  <span>AI Powered</span>
+                  <span>Glass UI</span>
+                  <span>Next.js 16</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= CONTACT ================= */}
+      <section id="contact" className="relative py-24 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="glass-glow p-8 sm:p-12">
+            <div className="grid lg:grid-cols-12 gap-10">
+              <div className="lg:col-span-5">
+                <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-cyan-300">
+                  05 — Get in touch
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight mt-3 mb-4 text-white">
+                  Let&apos;s build something <span className="text-gradient">unforgettable.</span>
+                </h2>
+                <p className="text-zinc-400 text-sm leading-relaxed mb-8">
+                  Apna idea, project ya requirement bata de — Zenvyx team 24 hours ke
+                  andar reply karegi. Email, Instagram ya LinkedIn — jahan comfortable ho.
+                </p>
+
+                <div className="space-y-3">
+                  <a
+                    href="mailto:contact.zenvyx@gmail.com"
+                    className="glass px-4 py-3.5 flex items-center gap-3 hover:bg-white/[0.08] transition-colors group"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/25 flex items-center justify-center text-violet-300 shrink-0">
+                      ✉️
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Email</div>
+                      <div className="text-sm font-medium text-white truncate">
+                        contact.zenvyx@gmail.com
+                      </div>
+                    </div>
+                    <span className="ml-auto text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">
+                      <IconArrow />
+                    </span>
+                  </a>
+
+                  <a
+                    href="https://www.instagram.com/teamzenvyx/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass px-4 py-3.5 flex items-center gap-3 hover:bg-white/[0.08] transition-colors group"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-pink-500/15 border border-pink-500/25 flex items-center justify-center text-pink-300 shrink-0">
+                      <IconInstagram />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Instagram</div>
+                      <div className="text-sm font-medium text-white truncate">@teamzenvyx</div>
+                    </div>
+                    <span className="ml-auto text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">
+                      <IconArrow />
+                    </span>
+                  </a>
+
+                  <a
+                    href="https://in.linkedin.com/company/teamzenvyx"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass px-4 py-3.5 flex items-center gap-3 hover:bg-white/[0.08] transition-colors group"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-300 shrink-0">
+                      <IconLinkedIn />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[10px] text-zinc-500 uppercase tracking-wider">LinkedIn</div>
+                      <div className="text-sm font-medium text-white truncate">
+                        Zenvyx — Company Page
+                      </div>
+                    </div>
+                    <span className="ml-auto text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">
+                      <IconArrow />
+                    </span>
+                  </a>
+
+                  <a
+                    href="https://github.com/GuptaParth2857"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="glass px-4 py-3.5 flex items-center gap-3 hover:bg-white/[0.08] transition-colors group"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-zinc-500/15 border border-zinc-500/25 flex items-center justify-center text-zinc-300 shrink-0">
+                      <IconGithub />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="text-[10px] text-zinc-500 uppercase tracking-wider">GitHub</div>
+                      <div className="text-sm font-medium text-white truncate">@GuptaParth2857</div>
+                    </div>
+                    <span className="ml-auto text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all">
+                      <IconArrow />
+                    </span>
+                  </a>
+                </div>
+
+                <div className="mt-6 flex items-center gap-2 text-xs text-zinc-500">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  Faridabad, Haryana, India · Working worldwide
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                {status === "sent" ? (
+                  <div className="glass-strong h-full flex flex-col items-center justify-center text-center p-10">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-white text-2xl mb-4 shadow-lg shadow-violet-500/30">
+                      ✓
+                    </div>
+                    <h3 className="text-xl font-bold mb-2 text-white">Message Sent!</h3>
+                    <p className="text-sm text-zinc-400 max-w-sm">
+                      Thanks for reaching out. Aapka message Zenvyx team ke paas pahunch
+                      gaya hai — 24 hours ke andar reply milega.
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="name" className="block text-xs font-medium text-zinc-300 mb-1.5">
+                          Your Name
+                        </label>
+                        <input
+                          id="name"
+                          name="name"
+                          type="text"
+                          required
+                          placeholder="Parth Gupta"
+                          className="w-full glass px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-400/60 focus:ring-1 focus:ring-violet-400/30 transition-all"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="email" className="block text-xs font-medium text-zinc-300 mb-1.5">
+                          Email Address
+                        </label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required
+                          placeholder="you@company.com"
+                          className="w-full glass px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-400/60 focus:ring-1 focus:ring-violet-400/30 transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label htmlFor="projectType" className="block text-xs font-medium text-zinc-300 mb-1.5">
+                          Project Type
+                        </label>
+                        <select
+                          id="projectType"
+                          name="projectType"
+                          defaultValue="AI Web App"
+                          className="w-full glass px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-400/60 focus:ring-1 focus:ring-violet-400/30 transition-all appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23a1a1aa%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-no-repeat bg-[right_1rem_center]"
+                        >
+                          <option value="AI Web App">AI Web App</option>
+                          <option value="Custom AI & Automation">Custom AI & Automation</option>
+                          <option value="Brand & Glass UI/UX">Brand & Glass UI/UX</option>
+                          <option value="E-Commerce / SaaS">E-Commerce / SaaS</option>
+                          <option value="Other">Other</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label htmlFor="budget" className="block text-xs font-medium text-zinc-300 mb-1.5">
+                          Budget Range
+                        </label>
+                        <select
+                          id="budget"
+                          name="budget"
+                          defaultValue="$2k - $5k"
+                          className="w-full glass px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-400/60 focus:ring-1 focus:ring-violet-400/30 transition-all appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23a1a1aa%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-no-repeat bg-[right_1rem_center]"
+                        >
+                          <option value="Under $1k">Under $1k</option>
+                          <option value="$1k - $2k">$1k - $2k</option>
+                          <option value="$2k - $5k">$2k - $5k</option>
+                          <option value="$5k - $10k">$5k - $10k</option>
+                          <option value="$10k+">$10k+</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="message" className="block text-xs font-medium text-zinc-300 mb-1.5">
+                        Project Details
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        rows={4}
+                        required
+                        placeholder="Tell us about your vision, goals and timeline..."
+                        className="w-full glass px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-400/60 focus:ring-1 focus:ring-violet-400/30 transition-all resize-none"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={status === "sending"}
+                      className="w-full btn-gradient py-3.5 text-sm inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {status === "sending" ? (
+                        <>
+                          <span className="w-4 h-4 rounded-full border-2 border-white/30 border-t-white animate-spin" />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          Send Message <IconArrow />
+                        </>
+                      )}
+                    </button>
+
+                    {status === "error" && (
+                      <p className="text-xs text-rose-300 text-center">
+                        Kuch network issue aa gaya. Please direct email karo:{" "}
+                        <a href="mailto:contact.zenvyx@gmail.com" className="underline">
+                          contact.zenvyx@gmail.com
+                        </a>
+                      </p>
+                    )}
+
+                    <p className="text-[11px] text-zinc-500 text-center">
+                      Message seedha hamare inbox (contact.zenvyx@gmail.com) mein aata hai.
+                    </p>
+                  </form>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= FOOTER ================= */}
+      <footer className="border-t border-white/5 py-10 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <BrandLogo size="h-16" />
+            <span className="text-xs text-zinc-500">© 2026 Zenvyx. All rights reserved.</span>
+          </div>
+
+          <div className="flex items-center gap-4 text-xs text-zinc-400">
+            <a href="#services" className="hover:text-white transition-colors">Services</a>
+            <a href="#work" className="hover:text-white transition-colors">Work</a>
+            <a href="#about" className="hover:text-white transition-colors">About</a>
+            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="https://www.instagram.com/teamzenvyx/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+              className="w-10 h-10 glass rounded-xl flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-all"
+            >
+              <IconInstagram />
+            </a>
+            <a
+              href="https://in.linkedin.com/company/teamzenvyx"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="w-10 h-10 glass rounded-xl flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-all"
+            >
+              <IconLinkedIn />
+            </a>
+            <a
+              href="https://github.com/GuptaParth2857"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="w-10 h-10 glass rounded-xl flex items-center justify-center text-zinc-300 hover:text-white hover:bg-white/10 transition-all"
+            >
+              <IconGithub />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
