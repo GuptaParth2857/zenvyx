@@ -15,59 +15,56 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3002");
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zenvyx.com"), // apna domain daal dena
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Zenvyx — AI & Creative Digital Agency",
+    default: "Zenvyx — AI-First Creative Digital Agency",
     template: "%s | Zenvyx",
   },
   description:
-    "Zenvyx is an AI-powered creative digital agency building futuristic web experiences, AI products, and brand identities.",
+    "Zenvyx is an AI-first creative digital agency building futuristic web experiences, custom AI systems & glassmorphism UI/UX. Calm Minds. Powerful Innovation.",
   keywords: [
     "Zenvyx",
     "AI agency",
     "web development",
-    "creative agency",
-    "Next.js",
-    "UI/UX design",
+    "Next.js 16",
+    "glassmorphism UI",
+    "AI automation",
+    "creative digital agency",
+    "Parth Gupta",
   ],
-  authors: [{ name: "Zenvyx" }],
+  authors: [{ name: "Parth Gupta", url: "https://guptaparth2857.netlify.app/" }],
   creator: "Zenvyx",
+  publisher: "Zenvyx",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://zenvyx.com",
+    url: "/",
     siteName: "Zenvyx",
-    title: "Zenvyx — AI & Creative Digital Agency",
+    title: "Zenvyx — Calm Minds. Powerful Innovation.",
     description:
-      "AI-powered creative digital agency building futuristic web experiences.",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Zenvyx",
-      },
-    ],
+      "AI-first creative digital agency — futuristic web experiences, custom AI systems & glassmorphism UI/UX.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zenvyx — AI & Creative Digital Agency",
+    title: "Zenvyx — Calm Minds. Powerful Innovation.",
     description:
-      "AI-powered creative digital agency building futuristic web experiences.",
-    images: ["/og-image.png"],
-    creator: "@zenvyx",
+      "AI-first creative digital agency — futuristic web experiences, custom AI systems & glassmorphism UI/UX.",
+    creator: "@teamzenvyx",
   },
   icons: {
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: "/favicon.ico",
   },
   robots: {
     index: true,
     follow: true,
   },
-  
 };
 
 export const viewport: Viewport = {
@@ -75,8 +72,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0f" },
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#08080f" },
+    { media: "(prefers-color-scheme: light)", color: "#08080f" },
   ],
 };
 
