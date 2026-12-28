@@ -59,13 +59,15 @@ export const metadata: Metadata = {
     creator: "@zenvyx",
   },
   icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: "/logo.png",
+    shortcut: "/logo.png",
+    apple: "/logo.png",
   },
   robots: {
     index: true,
     follow: true,
   },
+  
 };
 
 export const viewport: Viewport = {

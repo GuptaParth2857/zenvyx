@@ -210,7 +210,104 @@ const projects: Project[] = [
     accent: "text-sky-300",
     image: "/projects/disha.png",
   },
+  {
+    title: "Snabb",
+    category: "Mobility · Ride Booking Platform",
+    desc: "A modern ride-booking platform designed to simplify urban transportation with location-based pickup and drop selection, multiple ride options, fare estimation, and booking management.",
+    stack: ["Next.js", "React", "Supabase", "Tailwind CSS", "Framer Motion"],
+    metric: "Smart Ride Booking Experience",
+    link: "https://github.com/manglatanish584-hub/snabb",
+    emoji: "🚕",
+    gradient: "from-cyan-500/25 via-blue-900/30 to-indigo-600/20",
+    accent: "text-cyan-300",
+    image: "/projects/snabb.png",
+  },
+  {
+    title: "Dark Web Threat Intelligence",
+    category: "Cybersecurity · Threat Intelligence",
+    desc: "A defensive cybersecurity intelligence platform designed to organize threat indicators, analyze security information, and visualize simulated threat intelligence data through dashboards.",
+    stack: ["Python", "Django", "Django REST Framework", "React", "PostgreSQL"],
+    metric: "Threat Intelligence Dashboard",
+    link: "https://github.com/manglatanish584-hub/Dark-Web",
+    emoji: "🛡️",
+    gradient: "from-emerald-500/25 via-teal-900/30 to-cyan-600/20",
+    accent: "text-emerald-300",
+    image: "/projects/Dark-web.png",
+  },
+  {
+    title: "Amazon Clone",
+    category: "E-Commerce · Full Stack",
+    desc: "An e-commerce application inspired by Amazon, built to explore online shopping experiences, product management, frontend development, and backend integration.",
+    stack: ["React", "Vite", "Java", "Spring Boot", "PostgreSQL"],
+    metric: "Full Stack E-Commerce",
+    link: "https://github.com/manglatanish584-hub/amazon-clone",
+    emoji: "🛒",
+    gradient: "from-orange-500/25 via-amber-900/30 to-yellow-600/20",
+    accent: "text-orange-300",
+    image: "/projects/amazon.png",
+  },
+  {
+    title: "My First Django Project",
+    category: "Python · Backend Development",
+    desc: "A beginner-friendly Django project created to explore Python backend development, Django architecture, URL routing, views, and web application fundamentals.",
+    stack: ["Python", "Django"],
+    metric: "Django Web Development",
+    link: "https://github.com/manglatanish584-hub/my-first-django-project-",
+    emoji: "🐍",
+    gradient: "from-green-500/25 via-emerald-900/30 to-teal-600/20",
+    accent: "text-green-300",
+    image: "/projects/Django.png",
+  },
+  {
+    title: "Student Marks Analyzer",
+    category: "Python · Data Analysis",
+    desc: "A Python-based application designed to analyze student marks, organize academic records, and simplify the process of understanding student performance.",
+    stack: ["Python"],
+    metric: "Academic Performance Analysis",
+    link: "https://github.com/manglatanish584-hub/marks-analyzer",
+    emoji: "📊",
+    gradient: "from-blue-500/25 via-indigo-900/30 to-cyan-600/20",
+    accent: "text-blue-300",
+    image: "/projects/Marks.png",
+  },
+  {
+    title: "Contact Book",
+    category: "Python · Utility Application",
+    desc: "A contact management application designed to organize personal contact information and provide a simple way to manage and access saved contacts.",
+    stack: ["Python"],
+    metric: "Contact Management System",
+    link: "https://github.com/manglatanish584-hub/contact-book",
+    emoji: "📒",
+    gradient: "from-violet-500/25 via-purple-900/30 to-pink-600/20",
+    accent: "text-violet-300",
+    image: "/projects/contact-book.png",
+  },
+  {
+    title: "Task Manager",
+    category: "Productivity · Web Application",
+    desc: "A web-based task management application designed to help users organize daily activities, manage tasks, and maintain a structured workflow through a simple interface.",
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    metric: "Personal Productivity Management",
+    link: "https://github.com/manglatanish584-hub/task-manager",
+    emoji: "✅",
+    gradient: "from-cyan-500/25 via-blue-900/30 to-purple-600/20",
+    accent: "text-cyan-300",
+    image: "/projects/Task.png",
+  },
+  {
+    title: "Skyline Weather",
+    category: "Weather · Web Application",
+    desc: "A modern weather application designed to present weather conditions, forecast information, and weather-related insights through a clean and intuitive interface.",
+    stack: ["HTML5", "CSS3", "JavaScript", "Open-Meteo API"],
+    metric: "Weather Forecast Dashboard",
+    link: "https://github.com/manglatanish584-hub/skyline-weather",
+    emoji: "🌤️",
+    gradient: "from-sky-500/25 via-blue-900/30 to-indigo-600/20",
+    accent: "text-sky-300",
+    image: "/projects/Skyline-weather.png",
+  },
 ];
+
 
 const stats = [
   { value: "6+", label: "AI Products Shipped" },
@@ -463,6 +560,24 @@ export default function Home() {
 
   return (
     <div className="relative overflow-hidden min-h-screen text-zinc-100">
+
+      
+      {/* ================= ZENVYX TEAM LOGO ================= */}
+      <a
+        href="#about"
+        aria-label="Meet the Zenvyx team"
+        title="About Zenvyx"
+        className="fixed bottom-5 left-5 z-[9999] w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden border border-cyan-400/40 bg-black/95 shadow-[0_0_25px_rgba(34,211,238,0.25)] hover:scale-110 hover:border-violet-400/70 hover:shadow-[0_0_35px_rgba(139,92,246,0.5)] transition-all duration-300"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/logo.png"
+          alt="Zenvyx Team Logo"
+          className="w-full h-full object-contain"
+          draggable={false}
+        />
+      </a>
+
       {/* Ambient Orbs */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[750px] h-[750px] rounded-full bg-violet-600/15 blur-[150px]" />
