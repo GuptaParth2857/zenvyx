@@ -555,6 +555,13 @@ export default function Home() {
         throw new Error(json.error || "Submit failed");
       }
 
+          phone: data.phone,
+          _subject: "🚀 New Project Inquiry — Zenvyx Website",
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      if (!res.ok) throw new Error("Form submit failed");
       setStatus("sent");
       form.reset();
       setTimeout(() => setStatus("idle"), 6000);
@@ -1134,6 +1141,23 @@ export default function Home() {
                           <option value="$5k - $10k">$5k - $10k</option>
                           <option value="$10k+">$10k+</option>
                         </select>
+                      </div>
+
+                      <div className="sm:col-span-2">
+                        <label
+                          htmlFor="phone"
+                          className="block text-xs font-medium text-zinc-300 mb-1.5"
+                        >
+                          Mobile Number
+                        </label>
+
+                        <input
+                          id="phone"
+                          type="tel"
+                          name="phone"
+                          placeholder="+91 98765 43210"
+                          className="w-full glass px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-violet-400/60 focus:ring-1 focus:ring-violet-400/30 transition-all"
+                        />
                       </div>
                     </div>
 
