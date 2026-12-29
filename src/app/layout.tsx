@@ -58,15 +58,11 @@ export const metadata: Metadata = {
       "AI-first creative digital agency — futuristic web experiences, custom AI systems & glassmorphism UI/UX.",
     creator: "@teamzenvyx",
   },
-  icons: {
-<<<<<<< HEAD
-    icon: "/logo.png",
-    shortcut: "/logo.png",
-    apple: "/logo.png",
-=======
-    icon: "/favicon.ico",
->>>>>>> 3ef51f4b43d65683619d385555d37fbdb5e5901c
-  },
+  // icons: {
+  //   icon: "/logo.png",
+  //   shortcut: "/logo.png",
+  //   apple: "/logo.png",
+  // },
   robots: {
     index: true,
     follow: true,
