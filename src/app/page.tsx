@@ -68,7 +68,7 @@ const IconGithub = () => (
 );
 
 /* ============================================
-   BRAND LOGO — direct /logo.png (black bg blend)
+   BRAND LOGO — direct /logo.png
    ============================================ */
 function BrandLogo({ size = "h-12" }: { size?: string }) {
   return (
@@ -308,7 +308,6 @@ const projects: Project[] = [
   },
 ];
 
-
 const stats = [
   { value: "6+", label: "AI Products Shipped" },
   { value: "4", label: "Production Apps Live" },
@@ -349,7 +348,6 @@ function PhoneDuo() {
           <div className="absolute top-3 left-1/2 -translate-x-1/2 w-20 h-6 rounded-full bg-black z-20 border border-white/5" />
 
           <div className="relative z-10 flex flex-col items-center justify-center h-full px-5 text-center">
-            {/* Real Logo on phone screen */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/logo.png"
@@ -473,7 +471,6 @@ function ProjectVisual({ project }: { project: Project }) {
         </>
       ) : (
         <>
-          {/* Fallback stylized browser preview (no broken icon) */}
           <div className="absolute inset-0 bg-grid opacity-30" />
           <div className="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-white/10 blur-3xl group-hover:scale-125 transition-transform duration-700" />
           <div className="absolute -bottom-16 -left-10 w-40 h-40 rounded-full bg-black/30 blur-2xl" />
@@ -535,21 +532,29 @@ export default function Home() {
 
     setStatus("sending");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/contact.zenvyx@gmail.com", {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: data.name,
           email: data.email,
           projectType: data.projectType,
           budget: data.budget,
           message: data.message,
-          _subject: "🚀 New Project Inquiry — Zenvyx Website",
-          _template: "table",
-          _captcha: "false",
         }),
+        signal: controller.signal,
       });
-      if (!res.ok) throw new Error("Form submit failed");
+
+      clearTimeout(timeout);
+      const json = await res.json().catch(() => ({}));
+
+      if (!res.ok || !json.ok) {
+        throw new Error(json.error || "Submit failed");
+      }
+
       setStatus("sent");
       form.reset();
       setTimeout(() => setStatus("idle"), 6000);
@@ -560,8 +565,6 @@ export default function Home() {
 
   return (
     <div className="relative overflow-hidden min-h-screen text-zinc-100">
-
-      
       {/* ================= ZENVYX TEAM LOGO ================= */}
       <a
         href="#about"
@@ -1175,7 +1178,7 @@ export default function Home() {
                     )}
 
                     <p className="text-[11px] text-zinc-500 text-center">
-                      Message seedha hamare inbox (contact.zenvyx@gmail.com) mein aata hai.
+                      Message securely save hota hai aur Zenvyx team ko notification jata hai.
                     </p>
                   </form>
                 )}
